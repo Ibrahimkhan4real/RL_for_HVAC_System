@@ -12,24 +12,35 @@ from simulation experience — no building model or manual tuning required.
 
 ## Table of Contents
 
-1. [Background](#background)
-2. [Project Structure](#project-structure)
-3. [Environment Design](#environment-design)
-   - [Simulation Environment](#simulation-environment)
-   - [Observation Space](#observation-space)
-   - [Action Space](#action-space)
-   - [Comfort Schedule](#comfort-schedule)
-4. [Reward Functions](#reward-functions)
-5. [Agent Configuration](#agent-configuration)
-6. [Baseline Controllers](#baseline-controllers)
-7. [Setup & Installation](#setup--installation)
-8. [Usage](#usage)
-   - [Training](#training)
-   - [Evaluation & Visualisation](#evaluation--visualisation)
-   - [Baseline Comparison](#baseline-comparison)
-   - [RL Model Comparison](#rl-model-comparison)
-9. [Results](#results)
-10. [Discussion](#discussion)
+- [Reinforcement Learning Based HVAC Control](#reinforcement-learning-based-hvac-control)
+  - [Table of Contents](#table-of-contents)
+  - [Background](#background)
+  - [Project Structure](#project-structure)
+  - [Environment Design](#environment-design)
+    - [Simulation Environment](#simulation-environment)
+    - [Observation Space](#observation-space)
+    - [Action Space](#action-space)
+    - [Comfort Schedule](#comfort-schedule)
+  - [Reward Functions](#reward-functions)
+    - [Hat-Shaped Reward](#hat-shaped-reward)
+    - [Huber-Band Reward](#huber-band-reward)
+    - [Potential-Based Reward Shaping (PBRS)](#potential-based-reward-shaping-pbrs)
+  - [Agent Configuration](#agent-configuration)
+  - [Baseline Controllers](#baseline-controllers)
+  - [Setup \& Installation](#setup--installation)
+    - [Prerequisites](#prerequisites)
+    - [1 — Clone BOPTEST and start the Docker service](#1--clone-boptest-and-start-the-docker-service)
+    - [2 — Clone this repository and install dependencies](#2--clone-this-repository-and-install-dependencies)
+  - [Usage](#usage)
+    - [Training](#training)
+    - [Evaluation \& Visualisation](#evaluation--visualisation)
+    - [Baseline Comparison](#baseline-comparison)
+    - [RL Model Comparison](#rl-model-comparison)
+  - [Results](#results)
+    - [Controller Comparison](#controller-comparison)
+    - [Reward Function Comparison](#reward-function-comparison)
+    - [Scenario Testing](#scenario-testing)
+  - [Discussion](#discussion)
 
 ---
 
@@ -434,9 +445,3 @@ pre-training in simulation followed by fine-tuning on real building data.
 - Performance degrades under extreme conditions (outdoor temperature < −12 °C).
 - The agent has no explicit model of the building; generalisation to different
   building archetypes requires retraining or transfer learning.
-
----
-
-## Author
-
-Ali Hassan
